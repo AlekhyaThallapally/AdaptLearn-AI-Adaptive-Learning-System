@@ -1,0 +1,125 @@
+
+{% extends "base.html" %}
+
+{% block title %}Knowledge Gap Report | AdaptLearn{% endblock %}
+
+{% block content %}
+
+<section class="result-page">
+
+    <div class="page-header">
+        <h1>Your Knowledge Gap Report</h1>
+        <p>Understand your performance and discover what to improve.</p>
+    </div>
+
+    <div class="panel result-panel">
+
+        <h2 class="panel-title">Topic-wise Performance</h2>
+        <p class="panel-subtitle">
+            Your performance across the topics covered in this quiz.
+        </p>
+
+        <div class="result-grid">
+
+            {% for item in results %}
+
+            <article class="result-card">
+
+                <h3>{{ item.topic }}</h3>
+
+                <div class="result-score">
+                    {{ item.score }}%
+                </div>
+
+                <div class="progress-track">
+                    <div
+                        class="progress-fill"
+                        data-score="{{ item.score }}">
+                    </div>
+                </div>
+
+                <p>
+                    Correct answers:
+                    <strong>{{ item.correct }}/{{ item.total }}</strong>
+                </p>
+
+                <p>
+                    Status:
+                    <strong>{{ item.status }}</strong>
+                </p>
+
+                <div class="recommendation">
+                    <strong>Next step</strong>
+                    <p>{{ item.recommendation }}</p>
+                </div>
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+    <div class="panel result-panel">
+
+        <h2 class="panel-title">Answer Review</h2>
+        <p class="panel-subtitle">
+            Review your answers and understand your mistakes.
+        </p>
+
+        {% for item in review %}
+
+        <article class="review-item">
+
+            <h3>
+                Question {{ loop.index }}
+            </h3>
+
+            <p class="review-question">
+                {{ item.text }}
+            </p>
+
+            <p>
+                Your answer:
+                <strong>{{ item.selected }}</strong>
+            </p>
+
+            <p>
+                Correct answer:
+                <strong>{{ item.answer }}</strong>
+            </p>
+
+            <p>
+                Result:
+                {% if item.correct %}
+                    <span class="status-success">Correct</span>
+                {% else %}
+                    <span class="status-error">Incorrect</span>
+                {% endif %}
+            </p>
+
+            <div class="recommendation">
+                <strong>Explanation</strong>
+                <p>{{ item.explanation }}</p>
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="result-actions">
+        <a href="{{ url_for('quiz') }}" class="btn btn-primary">
+            Generate Another Quiz
+        </a>
+
+        <a href="{{ url_for('dashboard') }}" class="btn btn-secondary">
+            Go to Dashboard
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

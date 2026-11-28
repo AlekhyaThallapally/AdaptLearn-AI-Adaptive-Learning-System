@@ -1,0 +1,123 @@
+
+{% extends "base.html" %}
+
+{% block title %}AI Quiz | AdaptLearn{% endblock %}
+
+{% block content %}
+
+<section class="quiz-page">
+
+    <div class="page-header">
+        <h1>AI Adaptive Learning System</h1>
+        <p>Find your knowledge gaps with AI-generated quizzes.</p>
+    </div>
+
+    {% if not questions %}
+
+    <div class="panel quiz-panel">
+        <h2 class="panel-title">Generate Your Quiz</h2>
+        <p class="panel-subtitle">
+            Choose your subject, topic and difficulty to begin learning.
+        </p>
+
+        <form method="POST" class="quiz-form">
+            <input type="hidden" name="action" value="start">
+
+            <div class="form-group">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject" required>
+                    {% for item in subjects %}
+                    <option value="{{ item }}">{{ item }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic" required>
+                    {% for item in topics %}
+                    <option value="{{ item }}">{{ item }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="difficulty">Difficulty Level</label>
+                <select id="difficulty" name="difficulty" required>
+                    {% for item in difficulties %}
+                    <option value="{{ item }}">{{ item }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="count">Number of Questions</label>
+                <select id="count" name="count" required>
+                    <option value="5">5 Questions</option>
+                    <option value="10">10 Questions</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Generate AI Quiz
+            </button>
+        </form>
+    </div>
+
+    {% else %}
+
+    <div class="panel quiz-panel">
+
+        <h2 class="panel-title">Your AI-Generated Quiz</h2>
+
+        <p class="panel-subtitle">
+            Subject: {{ subject }} |
+            Topic: {{ topic }} |
+            Difficulty: {{ difficulty }}
+        </p>
+
+        <form method="POST" class="quiz-form">
+            <input type="hidden" name="action" value="submit">
+
+            {% for q in questions %}
+
+            <div class="quiz-question">
+
+                <h3>
+                    Question {{ loop.index }}
+                    <span class="question-topic">{{ q.topic }}</span>
+                </h3>
+
+                <p>{{ q.text }}</p>
+
+                <div class="quiz-options">
+                    {% for option in q.options %}
+                    <label class="quiz-option">
+                        <input
+                            type="radio"
+                            name="{{ q.id }}"
+                            value="{{ option }}"
+                            required
+                        >
+                        <span>{{ option }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary">
+                Submit Quiz
+            </button>
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}AdaptLearn - AI Learning Platform{% endblock %}</title>
+
+    <!-- Main CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"
+            defer></script>
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">A</div>
+
+                <div>
+                    <h2>AdaptLearn</h2>
+                    <small>AI Learning Platform</small>
+                </div>
+            </div>
+
+            <p class="nav-heading">MAIN MENU</p>
+
+            <nav class="navigation">
+
+                <!-- Dashboard -->
+                <a href="{{ url_for('dashboard') }}"
+                   class="nav-link">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <!-- AI Quiz -->
+                <a href="{{ url_for('quiz') }}"
+                   class="nav-link">
+                    <span>✎</span>
+                    AI Quiz
+                </a>
+
+                <!-- Performance -->
+                <a href="{{ url_for('dashboard') }}#performance"
+                   class="nav-link">
+                    <span>▤</span>
+                    Performance
+                </a>
+
+                <!-- Learning Plan -->
+                <a href="{{ url_for('dashboard') }}#recommendations"
+                   class="nav-link">
+                    <span>✧</span>
+                    Learning Plan
+                </a>
+
+            </nav>
+
+            <!-- SIDEBAR BOTTOM -->
+            <div class="sidebar-bottom">
+
+                <div class="help-card">
+                    <div class="help-icon">?</div>
+
+                    <strong>Need help?</strong>
+
+                    <p>Keep learning, one step at a time.</p>
+                </div>
+
+                <p class="sidebar-footer">
+                    Adaptive Learning System
+                </p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-area">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <button class="menu-button"
+                        id="menuButton"
+                        aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div class="breadcrumb">
+                    Learning Workspace
+                    <span>/</span>
+                    {% block breadcrumb %}Dashboard{% endblock %}
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="status-dot"></span>
+
+                    <span class="student-label">
+                        Student Portal
+                    </span>
+
+                    <div class="avatar">S</div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+            <section class="page-content">
+
+                {% block content %}
+                {% endblock %}
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="page-footer">
+                © 2026 AdaptLearn · Personalized learning through AI
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

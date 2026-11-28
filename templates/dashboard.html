@@ -1,0 +1,364 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | AdaptLearn{% endblock %}
+
+{% block content %}
+
+<!-- WELCOME SECTION -->
+<section class="welcome-banner">
+    <div>
+        <h2>Welcome back, Student! 👋</h2>
+        <p>
+            Understand your progress, discover your strengths
+            and improve your learning every day.
+        </p>
+    </div>
+
+    <a href="{{ url_for('quiz') }}" class="btn btn-outline">
+        + Start New Quiz
+    </a>
+</section>
+
+
+<!-- DATA NOTICE -->
+{% if not has_real_data %}
+<div class="notice notice-info">
+    <strong>Preview Dashboard:</strong>
+    These are sample figures. Complete a quiz to see your actual
+    topic-wise performance.
+</div>
+{% else %}
+<div class="notice notice-success">
+    Showing your latest quiz performance.
+</div>
+{% endif %}
+
+
+<!-- STATISTICS CARDS -->
+<section class="stats-grid">
+
+    <article class="stat-card">
+        <div class="stat-icon">◎</div>
+        <h3>Overall Performance</h3>
+        <div class="stat-value">{{ overall_score }}%</div>
+        <p class="stat-description">
+            Based on your quiz results
+        </p>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">✓</div>
+        <h3>Correct Answers</h3>
+        <div class="stat-value">
+            {{ correct_answers }}/{{ total_questions }}
+        </div>
+        <p class="stat-description">
+            Questions answered correctly
+        </p>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">↗</div>
+        <h3>Strong Topics</h3>
+        <div class="stat-value">{{ strong_count }}</div>
+        <p class="stat-description">
+            Topics scoring 70% or above
+        </p>
+    </article>
+
+    <article class="stat-card">
+        <div class="stat-icon">◎</div>
+        <h3>Topics to Improve</h3>
+        <div class="stat-value">{{ weak_count }}</div>
+        <p class="stat-description">
+            Topics scoring below 70%
+        </p>
+    </article>
+
+</section>
+
+
+<!-- PERFORMANCE AND INSIGHTS -->
+<section class="dashboard-grid" id="performance">
+
+    <!-- TOPIC PERFORMANCE -->
+    <article class="panel">
+
+        <div class="panel-header">
+            <div>
+                <p class="panel-subtitle">LEARNING ANALYTICS</p>
+                <h2>Topic-wise Performance</h2>
+            </div>
+
+            <span class="status status-success">
+                Latest Quiz
+            </span>
+        </div>
+
+        {% if topics %}
+
+            {% for topic in topics %}
+
+<div class="topic-item">
+
+    <div class="topic-info">
+        <h4>{{ topic.topic }}</h4>
+        <span class="topic-score">{{ topic.score }}%</span>
+    </div>
+<div class="progress-track">
+    <div
+        class="progress-fill"
+        data-score="{{ topic.score }}">
+    </div>
+</div>
+
+    <div class="topic-info">
+        <span class="panel-subtitle">
+            {{ topic.correct }}/{{ topic.total }} correct
+        </span>
+
+        <span class="panel-subtitle">
+            {{ topic.status }}
+        </span>
+    </div>
+
+</div>
+
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No quiz performance available yet.</p>
+
+        {% endif %}
+
+    </article>
+
+
+    <!-- LEARNING INSIGHTS -->
+    <article class="panel">
+
+        <div class="panel-header">
+            <div>
+                <p class="panel-subtitle">YOUR PROGRESS</p>
+                <h2>Learning Insights</h2>
+            </div>
+        </div>
+
+        <div class="insight-card insight-success">
+
+            <h4>✓ Strong Topics</h4>
+
+            {% if strengths %}
+                <p>{{ strengths | join(", ") }}</p>
+            {% else %}
+                <p>No strong topics identified yet.</p>
+            {% endif %}
+
+        </div>
+
+
+        <div class="insight-card insight-warning">
+
+            <h4>! Topics to Improve</h4>
+
+            {% if weak_topics %}
+                <p>{{ weak_topics | join(", ") }}</p>
+            {% else %}
+                <p>No topics currently below 70%.</p>
+            {% endif %}
+
+        </div>
+
+
+        <div class="insight-card">
+            <h4>💡 Learning Tip</h4>
+
+            <p>
+                Focus on understanding concepts before moving
+                to advanced practice. Small improvements matter!
+            </p>
+        </div>
+
+    </article>
+
+</section>
+
+
+<!-- LATEST QUIZ RESULTS -->
+<section class="panel" id="activity">
+
+    <div class="panel-header">
+
+        <div>
+            <p class="panel-subtitle">RECENT LEARNING</p>
+            <h2>Latest Quiz Results</h2>
+        </div>
+
+        <a href="{{ url_for('quiz') }}" class="btn btn-outline">
+            Take Another Quiz →
+        </a>
+
+    </div>
+
+
+    {% if topics %}
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Topic</th>
+                    <th>Correct Answers</th>
+                    <th>Score</th>
+                    <th>Performance</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for topic in topics %}
+
+                <tr>
+
+                    <td>
+                        <strong>{{ topic.topic }}</strong>
+                    </td>
+
+                    <td>
+                        {{ topic.correct }}/{{ topic.total }}
+                    </td>
+
+                    <td>
+                        {{ topic.score }}%
+                    </td>
+
+                    <td>
+
+                        {% if topic.score < 40 %}
+
+                            <span class="status status-danger">
+                                {{ topic.status }}
+                            </span>
+
+                        {% elif topic.score < 70 %}
+
+                            <span class="status status-warning">
+                                {{ topic.status }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="status status-success">
+                                {{ topic.status }}
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+        <p>No quiz activity available yet.</p>
+
+    {% endif %}
+
+</section>
+
+
+<!-- NEXT STEP
+<section class="welcome-banner" id="recommendations">
+
+    <div>
+        <p class="panel-subtitle">YOUR NEXT STEP</p>
+
+        <h2>Ready to improve your learning?</h2>
+
+        <p>
+            Take an AI-generated quiz to identify knowledge gaps
+            and receive topic-wise feedback.
+        </p>
+    </div>
+
+    <a href="{{ url_for('quiz') }}" class="btn btn-outline">
+        Start Learning →
+    </a>
+
+</section> -->
+
+
+
+<section class="panel" id="recommendations">
+
+    <div class="panel-header">
+        <div>
+            <p class="panel-subtitle">PERSONALIZED GUIDANCE</p>
+            <h2>Your AI Learning Plan</h2>
+            <p>Recommended next steps based on your topic-wise performance.</p>
+        </div>
+    </div>
+
+    {% if learning_plan %}
+
+        {% for item in learning_plan %}
+
+        <div class="topic-item learning-plan-item">
+
+            <div class="topic-info">
+                <h4>{{ item.topic }}</h4>
+                <span class="topic-score">{{ item.score }}%</span>
+            </div>
+
+            <p>
+                <strong>Priority:</strong>
+                {{ item.priority }}
+            </p>
+
+            <p>
+                <strong>Recommended action:</strong>
+                {{ item.action }}
+            </p>
+
+            {% if item.score < 70 and latest_results %}
+
+            <form method="POST" action="{{ url_for('quiz') }}">
+                <input type="hidden" name="action" value="start">
+                <input type="hidden" name="subject" value="{{ latest_results[-1].subject }}">
+                <input type="hidden" name="topic" value="{{ item.topic }}">
+                <input type="hidden" name="difficulty" value="Beginner">
+                <input type="hidden" name="count" value="5">
+
+                <button type="submit" class="btn btn-primary">
+                    Practise {{ item.topic }} →
+                </button>
+            </form>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Complete a quiz to receive your personalized learning plan.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
